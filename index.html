@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprende Programación Jugando</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0f1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #6c63ff, #3b82f6);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.2em; opacity: 0.9; }
+
+        nav {
+            background: #1a1a2e;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #a5b4fc;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 5px 15px;
+            border-radius: 8px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        nav a:hover, nav a.active { background: #6c63ff; color: #fff; }
+
+        .container { max-width: 1100px; margin: auto; padding: 40px 20px; }
+
+        section { margin-bottom: 60px; }
+        section h2 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #a5b4fc;
+            border-left: 4px solid #6c63ff;
+            padding-left: 15px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: #16162a;
+            border-radius: 16px;
+            margin-bottom: 40px;
+        }
+        .hero h2 { border: none; font-size: 2.2em; }
+        .hero p { font-size: 1.1em; max-width: 700px; margin: 15px auto; color: #aaa; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: #1e1e36;
+            border-radius: 14px;
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #2a2a4a;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(108, 99, 255, 0.2);
+        }
+        .card h3 { color: #818cf8; margin-bottom: 10px; }
+        .card p { color: #b0b0c8; font-size: 0.95em; }
+        .card .tag {
+            display: inline-block;
+            background: #6c63ff33;
+            color: #a5b4fc;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-top: 12px;
+        }
+
+        .recom-card {
+            background: #1e1e36;
+            border-radius: 14px;
+            padding: 25px;
+            border-left: 4px solid #f59e0b;
+        }
+        .recom-card h3 { color: #fbbf24; }
+        .recom-card .meta { font-size: 0.85em; color: #888; margin: 5px 0 10px; }
+        .recom-card p { color: #b0b0c8; }
+
+        .selector-lang {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .selector-lang button {
+            background: #1e1e36;
+            color: #a5b4fc;
+            border: 1px solid #2a2a4a;
+            padding: 10px 22px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .selector-lang button:hover, .selector-lang button.active {
+            background: #6c63ff;
+            color: #fff;
+            border-color: #6c63ff;
+        }
+
+        .info-box {
+            background: #1e1e36;
+            border-radius: 14px;
+            padding: 30px;
+            min-height: 200px;
+            border: 1px solid #2a2a4a;
+        }
+        .info-box h3 { color: #818cf8; font-size: 1.5em; margin-bottom: 10px; }
+        .info-box .difficulty { font-size: 0.9em; color: #fbbf24; margin-bottom: 15px; }
+        .info-box p { color: #b0b0c8; margin-bottom: 10px; }
+        .info-box .example {
+            background: #0f0f1a;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            margin-top: 15px;
+            overflow-x: auto;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #1a1a2e;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8em; }
+            nav { gap: 10px; }
+            nav a { font-size: 0.9em; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎮 CodeQuest</h1>
+        <p>Aprende programación jugando, sin experiencia previa</p>
+    </header>
+
+    <nav id="nav">
+        <a href="#inicio" class="active">Inicio</a>
+        <a href="#recomendaciones">Recomendaciones</a>
+        <a href="#lenguajes">Lenguajes</a>
+    </nav>
+
+    <div class="container">
+
+        <section id="inicio">
+            <div class="hero">
+                <h2>¿Nunca programaste? ¡Este es tu lugar!</h2>
+                <p>La programación es como resolver puzzles. Aquí te mostramos juegos que te enseñarán sin darte cuenta, y te explicamos los lenguajes más usados de forma sencilla.</p>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <h3>💡 ¿Qué es programar?</h3>
+                    <p>Darle instrucciones a una computadora para que haga lo que tú quieres. Como una receta de cocina, pero paso a paso.</p>
+                </div>
+                <div class="card">
+                    <h3>🎯 ¿Por qué con juegos?</h3>
+                    <p>Los juegos te permiten experimentar, fallar y aprender sin miedo. Cada nivel es un concepto nuevo de programación.</p>
+                </div>
+                <div class="card">
+                    <h3>🚀 ¿Por dónde empiezo?</h3>
+                    <p>Mira nuestras recomendaciones abajo. Todos son gratuitos y no requieren instalación.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="recomendaciones">
+            <h2>🕹️ Juegos Recomendados</h2>
+            <div class="grid" id="recomendaciones-container"></div>
+        </section>
+
+        <section id="lenguajes">
+            <h2>📚 Lenguajes de Programación</h2>
+            <p style="margin-bottom: 20px; color: #aaa;">Selecciona un lenguaje para ver una explicación simple y un ejemplo:</p>
+            <div class="selector-lang" id="lang-tabs"></div>
+            <div class="info-box" id="lang-info"></div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>CodeQuest — Aprender programación nunca fue tan divertido 🚀</p>
+    </footer>
+
+    <script>
+        const recomendaciones = [
+            {
+                titulo: "Flexbox Froggy",
+                desc: "Aprende CSS Flexbox ayudando a una rana a llegar a su lirio. Ideal para entender layouts y posicionamiento.",
+                nivel: "Principiante",
+                url: "https://flexboxfroggy.com/"
+            },
+            {
+                titulo: "CodeCombat",
+                desc: "Juego RPG donde controlas a tu personaje escribiendo código real en Python, JavaScript o Lua. Ideal para empezar desde cero.",
+                nivel: "Principiante - Intermedio",
+                url: "https://codecombat.com/"
+            },
+            {
+                titulo: "Screeps",
+                desc: "Juego RTS en el que programas la inteligencia artificial de tus unidades con JavaScript. Aprendés lógica, algoritmos y mucho más.",
+                nivel: "Intermedio - Avanzado",
+                url: "https://screeps.com/"
+            },
+            {
+                titulo: "CheckiO",
+                desc: "Resuelve desafíos en Python o TypeScript mientras exploras una isla. Subís de nivel a medida que mejoran tus soluciones.",
+                nivel: "Principiante - Intermedio",
+                url: "https://checkio.org/"
+            },
+            {
+                titulo: "CSS Diner",
+                desc: "Juego para aprender selectores de CSS. Limpiá la mesa usando los selectores correctos. Muy divertido y adictivo.",
+                nivel: "Principiante",
+                url: "https://flukeout.github.io/"
+            },
+            {
+                titulo: "Untrusted",
+                desc: "Juego de aventura donde modificás el código JavaScript del juego para avanzar. Enseña a leer y modificar código real.",
+                nivel: "Intermedio",
+                url: "https://untrusted.continuation.co/"
+            }
+        ];
+
+        const lenguajes = [
+            {
+                nombre: "JavaScript",
+                desc: "El lenguaje de la web. Con JS podés hacer que las páginas sean interactivas, crear juegos, apps y hasta servidores. Es el más amigable para empezar porque solo necesitás un navegador.",
+                dificultad: "Fácil",
+                ejemplo: `// Hola mundo en JavaScript\nconsole.log("¡Hola, mundo!");\n\n// Sumar dos números\nfunction sumar(a, b) {\n  return a + b;\n}\nconsole.log(sumar(3, 4)); // 7`
+            },
+            {
+                nombre: "Python",
+                desc: "Se lee casi como inglés. Es ideal para principiantes porque su sintaxis es muy limpia. Se usa para inteligencia artificial, ciencia de datos y automatización.",
+                dificultad: "Muy fácil",
+                ejemplo: `# Hola mundo en Python\nprint("¡Hola, mundo!")\n\n# Sumar dos números\ndef sumar(a, b):\n    return a + b\n\nprint(sumar(3, 4))  # 7`
+            },
+            {
+                nombre: "Java",
+                desc: "El lenguaje de Android y de muchas empresas. Es más estructurado y te obliga a escribir de forma ordenada. Ideal si querés trabajar en grandes equipos.",
+                dificultad: "Media",
+                ejemplo: `// Hola mundo en Java\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println("¡Hola, mundo!");\n    }\n}`
+            },
+            {
+                nombre: "C++",
+                desc: "El lenguaje de los juegos y los motores gráficos. Es muy potente pero también más complejo. Si te gustan los videojuegos, este es tu lenguaje a futuro.",
+                dificultad: "Difícil",
+                ejemplo: `// Hola mundo en C++\n#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "¡Hola, mundo!" << endl;\n    return 0;\n}`
+            },
+            {
+                nombre: "C#",
+                desc: "El lenguaje de Unity, uno de los motores de juegos más usados. Si soñás con crear tus propios videojuegos, C# es un gran lugar para empezar.",
+                dificultad: "Media",
+                ejemplo: `// Hola mundo en C#\nusing System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine("¡Hola, mundo!");\n    }\n}`
+            },
+            {
+                nombre: "Ruby",
+                desc: "Diseñado para ser divertido y productivo. Su filosofía es que programar sea placentero. Muy usado para páginas web (Ruby on Rails).",
+                dificultad: "Fácil",
+                ejemplo: `# Hola mundo en Ruby\nputs "¡Hola, mundo!"\n\n# Sumar dos números\ndef sumar(a, b)\n  a + b\nend\n\nputs sumar(3, 4)  # 7`
+            }
+        ];
+
+        function renderRecomendaciones() {
+            const container = document.getElementById('recomendaciones-container');
+            container.innerHTML = recomendaciones.map(r => `
+                <div class="recom-card">
+                    <h3>${r.titulo}</h3>
+                    <div class="meta">🎯 ${r.nivel}</div>
+                    <p>${r.desc}</p>
+                    <a href="${r.url}" target="_blank" class="tag" style="text-decoration:none;">🔗 Visitar juego</a>
+                </div>
+            `).join('');
+        }
+
+        function renderLenguajes() {
+            const tabs = document.getElementById('lang-tabs');
+            const info = document.getElementById('lang-info');
+
+            tabs.innerHTML = lenguajes.map((l, i) =>
+                `<button data-index="${i}" class="${i === 0 ? 'active' : ''}">${l.nombre}</button>`
+            ).join('');
+
+            mostrarLenguaje(0);
+
+            tabs.addEventListener('click', (e) => {
+                const btn = e.target.closest('button');
+                if (!btn) return;
+                tabs.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                mostrarLenguaje(parseInt(btn.dataset.index));
+            });
+        }
+
+        function mostrarLenguaje(index) {
+            const l = lenguajes[index];
+            const info = document.getElementById('lang-info');
+            info.innerHTML = `
+                <h3>${l.nombre}</h3>
+                <div class="difficulty">⭐ Dificultad: ${l.dificultad}</div>
+                <p>${l.desc}</p>
+                <div class="example">${l.ejemplo}</div>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRecomendaciones();
+            renderLenguajes();
+
+            const links = document.querySelectorAll('nav a');
+            links.forEach(a => {
+                a.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = document.querySelector(a.getAttribute('href'));
+                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                    links.forEach(l => l.classList.remove('active'));
+                    a.classList.add('active');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
